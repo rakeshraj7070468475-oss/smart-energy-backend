@@ -10,13 +10,18 @@ const connectDB = require("./config/db");
 const SensorData = require("./models/SensorData");
 const sensorRoutes = require("./routes/sensorRoutes");
 const authRoutes = require("./routes/authRoutes");
-
+const deviceRoutes = require("./routes/deviceRoutes");
 connectDB();
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+
+app.use(
+  "/api/devices",
+  deviceRoutes
+);
 
 app.use("/api/auth", authRoutes);
 app.use("/api/sensors", sensorRoutes);
